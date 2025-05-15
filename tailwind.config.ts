@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -25,8 +26,18 @@ export default {
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
 				primary: {
-					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					DEFAULT: '#064987',
+					foreground: '#ffffff',
+					100: '#e6f0f9',
+					200: '#cce1f3',
+					300: '#99c3e6',
+					400: '#66a5da',
+					500: '#3386cd',
+					600: '#064987',
+					700: '#053a6c',
+					800: '#042f57',
+					900: '#0a3d6f',
+					950: '#062645',
 				},
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
