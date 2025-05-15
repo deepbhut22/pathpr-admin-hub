@@ -99,7 +99,7 @@ export const news: News[] = [
     id: '1',
     title: 'Express Entry: Canada invites 1,500 candidates with minimum CRS of 495',
     summary: 'Immigration, Refugees and Citizenship Canada (IRCC) held an all-program Express Entry draw on May 1, 2025.',
-    content: 'IRCC invited 1,500 candidates who had a minimum Comprehensive Ranking System (CRS) score of 495. Today's draw is the first all-program draw since April 15 where 1,000 candidates with a minimum score of 497 were invited.',
+    content: 'IRCC invited 1,500 candidates who had a minimum Comprehensive Ranking System (CRS) score of 495. Today\'s draw is the first all-program draw since April 15 where 1,000 candidates with a minimum score of 497 were invited.',
     date: '2025-05-01',
     imageUrl: 'https://images.unsplash.com/photo-1535082623926-b39352a03fb7',
     source: 'IRCC',
@@ -165,7 +165,7 @@ export const news: News[] = [
     id: '7',
     title: 'Canada to increase immigration targets for economic class immigrants',
     summary: 'The Canadian government has announced plans to increase immigration targets for economic class immigrants over the next three years.',
-    content: 'Canada's Immigration Minister announced that the country will aim to welcome 250,000 economic immigrants in 2026, up from the current target of 210,000. This increase reflects Canada's growing demand for skilled workers in key sectors.',
+    content: 'Canada\'s Immigration Minister announced that the country will aim to welcome 250,000 economic immigrants in 2026, up from the current target of 210,000. This increase reflects Canada\'s growing demand for skilled workers in key sectors.',
     date: '2025-03-15',
     imageUrl: 'https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8',
     source: 'IRCC',
@@ -297,7 +297,7 @@ export const consultants: Consultant[] = [
     starRating: 4.7,
     totalNumberOfReviews: 98,
     testimonials: [
-      'Aisha's guidance was invaluable during my transition from student to permanent resident.',
+      'Aisha\'s guidance was invaluable during my transition from student to permanent resident.',
       'True North provided clear advice at every stage of my immigration journey.'
     ],
     areasOfExpertise: ['Study Permits', 'Canadian Experience Class', 'PGWP Applications'],
@@ -340,7 +340,7 @@ export const consultants: Consultant[] = [
     starRating: 4.6,
     totalNumberOfReviews: 87,
     testimonials: [
-      'Michael's expertise in business immigration was instrumental for our company's expansion to Canada.',
+      'Michael\'s expertise in business immigration was instrumental for our company\'s expansion to Canada.',
       'The Prairie Immigration Law Group team delivered excellent results with our investor visa application.'
     ],
     areasOfExpertise: ['Investor Programs', 'Business Immigration', 'Corporate Transfers'],
@@ -383,8 +383,8 @@ export const consultants: Consultant[] = [
     starRating: 4.9,
     totalNumberOfReviews: 76,
     testimonials: [
-      'Marie's understanding of the Atlantic Immigration Program made my relocation to Halifax seamless.',
-      'I'm grateful for the personalized attention and regional expertise provided by Atlantic Shores.'
+      'Marie\'s understanding of the Atlantic Immigration Program made my relocation to Halifax seamless.',
+      'I\'m grateful for the personalized attention and regional expertise provided by Atlantic Shores.'
     ],
     areasOfExpertise: ['Atlantic Immigration Program', 'Francophone Mobility', 'Provincial Nominee Programs'],
     consultationFees: [
@@ -426,7 +426,7 @@ export const consultants: Consultant[] = [
     starRating: 4.8,
     totalNumberOfReviews: 112,
     testimonials: [
-      'David's expertise in refugee law was life-changing for our family.',
+      'David\'s expertise in refugee law was life-changing for our family.',
       'Pacific Gateway provided compassionate and effective representation during a difficult time.'
     ],
     areasOfExpertise: ['Humanitarian Applications', 'Refugee Claims', 'Inadmissibility Appeals'],
@@ -469,7 +469,7 @@ export const consultants: Consultant[] = [
     starRating: 4.7,
     totalNumberOfReviews: 43,
     testimonials: [
-      'James's understanding of northern communities was invaluable for my relocation to Yellowknife.',
+      'James\'s understanding of northern communities was invaluable for my relocation to Yellowknife.',
       'Northern Horizons made the transition to living in the North smooth and well-supported.'
     ],
     areasOfExpertise: ['Northern and Remote Immigration Pilot', 'Territorial Nominee Programs', 'Rural Immigration Pathways'],
