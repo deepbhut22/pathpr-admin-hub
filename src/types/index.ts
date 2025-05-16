@@ -73,3 +73,24 @@ export interface MonthlyUserData {
   month: string;
   users: number;
 }
+
+export interface UserPerProvince {
+  name: string;
+  count: number;
+}
+
+export interface UserWeeklyGrowth {
+  week: string;
+  users: number;
+}
+
+export interface DashboardData {
+  totalUsers: number;
+  usersInLast24Hours: number;
+  usersInLast30Days: number;
+  consultancyPreBookings: number;
+  monthlyUserGrowth: MonthlyUserData[];
+  userWeeklyGrowth: UserWeeklyGrowth[];
+  userPerProvince: UserPerProvince[];
+}
+
