@@ -13,13 +13,14 @@ import NotFound from "./pages/NotFound";
 import useAdminStore from "./store/adminStore";
 import { useEffect } from "react";
 import useAdminData from "./hooks/adminData";
-// const queryClient = new QueryClient();
+import Login from "./pages/Login";
+  // const queryClient = new QueryClient();
 
 
 
 const App = () => {
 
-  const { isAuthenticated, isLoading } = useAdminStore();
+  const { isLoading } = useAdminStore();
   const { login } = useAdminData();
 
   if (isLoading) {
@@ -28,21 +29,34 @@ const App = () => {
     </div>;
   }
 
-  useEffect(() => {
-    login();
-  }, []);
-
   return (
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<MainLayout><Dashboard /></MainLayout>} />
-          <Route path="/draws" element={<MainLayout><RecentDraws /></MainLayout>} />
-          <Route path="/news" element={<MainLayout><LatestNews /></MainLayout>} />
-          <Route path="/consultants" element={<MainLayout><Consultants /></MainLayout>} />
+            <Route path="/" element={
+              <ProtectedRoute>
+                <MainLayout><Dashboard /></MainLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/draws" element={
+              <ProtectedRoute>
+                <MainLayout><RecentDraws /></MainLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/news" element={
+              <ProtectedRoute>
+                <MainLayout><LatestNews /></MainLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/consultants" element={
+              <ProtectedRoute>
+                <MainLayout><Consultants /></MainLayout>
+              </ProtectedRoute>
+            } />
           <Route path="*" element={<NotFound />} />
+          <Route path="/login" element={<Login />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

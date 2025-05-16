@@ -5,11 +5,11 @@ const useAdminData = () => {
     const { data, setData, setIsAuthenticated } = useAdminStore();
     const [isLoading, setIsLoading] = useState(false);
 
-    const login = async () => {
+    const login = async (email: string, password: string) => {
         try {
             const response = await api.post('/admin/login', {
-                email: 'admin@pathpr.ca',
-                password: 'admin',
+                email: email,
+                password: password,
             });
             console.log(response);
             // localStorage.setItem('pathpr-admin-token', response.data.token);
