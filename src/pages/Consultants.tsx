@@ -30,7 +30,7 @@ import { toast } from 'sonner';
 import ConsultantsAnalytics from './ConsultantsAnalytics';
 import api from '@/utils/axios';
 const Consultants = () => {
-  const [consultants, setConsultants] = useState(mockConsultants);
+  const [consultants, setConsultants] = useState<Consultant[]>([]);
   const [formOpen, setFormOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [currentTab, setCurrentTab] = useState('list');
