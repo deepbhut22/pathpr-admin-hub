@@ -15,9 +15,6 @@ const useDashboardDataStore = create<DashboardDataStore>((set) => ({
 
     setIsLoading: (isLoading: boolean) => set({ isLoading }),
     getDashboardData: (data: DashboardData) => set({ data: data }),
-
-
-  
 }))
 
 export default useDashboardDataStore

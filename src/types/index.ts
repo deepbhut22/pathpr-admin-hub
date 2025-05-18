@@ -12,6 +12,7 @@ export interface RecentDraw {
   invitations: number;
   crsCutOff: number;
   drawType: DrawType;
+  sourceURL: string;
 }
 
 export type NewsCategory = 'federal' | 'provincial' | 'policy' | 'education' | 'general';
@@ -35,7 +36,7 @@ export interface ConsultationFee {
 }
 
 export interface Consultant {
-  id: string;
+  _id: string;
   category: string;
   businessName: string;
   logoUrl: string;
@@ -62,6 +63,8 @@ export interface Consultant {
   areasOfExpertise: string[];
   consultationFees: ConsultationFee[];
   serviceStartsFrom: number;
+  isFeatured: boolean;
+  level: 1 | 2 | 3;
 }
 
 export interface ProvinceData {

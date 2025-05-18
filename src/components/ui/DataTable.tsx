@@ -30,10 +30,10 @@ function DataTable<T>({
 }: DataTableProps<T>) {
   const [currentPage, setCurrentPage] = useState(1);
   
-  const totalPages = Math.ceil(data.length / itemsPerPage);
+  const totalPages = Math.ceil(data?.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedData = showPagination 
-    ? data.slice(startIndex, startIndex + itemsPerPage) 
+    ? data?.slice(startIndex, startIndex + itemsPerPage) 
     : data;
 
   return (
@@ -48,7 +48,7 @@ function DataTable<T>({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {paginatedData.map((item, index) => (
+            {paginatedData?.map((item, index) => (
               <TableRow key={`row-${index}`}>
                 {columns.map((column) => (
                   <TableCell key={`${index}-${column.key}`}>
@@ -57,7 +57,7 @@ function DataTable<T>({
                 ))}
               </TableRow>
             ))}
-            {paginatedData.length === 0 && (
+            {paginatedData?.length === 0 && (
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-24 text-center">
                   No results.

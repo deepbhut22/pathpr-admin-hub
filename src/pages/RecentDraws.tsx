@@ -1,8 +1,8 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { recentDraws as mockDraws } from '@/data/mockData';
 import { RecentDraw, DrawType } from '@/types';
-import { Card } from '@/components/ui/card';
+import { Card, CardFooter } from '@/components/ui/card';
 import DataTable from '@/components/ui/DataTable';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
@@ -26,9 +26,12 @@ import {
 } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
+import recentDrawsData from '@/hooks/recentDrawsData';
+import LoadingSpinner from '@/components/ui/LoadinSpinner';
 
 const RecentDraws: React.FC = () => {
-  const [recentDraws, setRecentDraws] = useState<RecentDraw[]>(mockDraws);
+  // const [recentDraws, setRecentDraws] = useState<RecentDraw[]>(mockDraws);
+  const [refresh, setRefresh] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [formData, setFormData] = useState<Partial<RecentDraw>>({
     number: 0,
@@ -38,6 +41,8 @@ const RecentDraws: React.FC = () => {
     crsCutOff: 0,
     drawType: DrawType.EXPRESS_ENTRY,
   });
+
+  const { addRecentDraw, data, isLoading } = recentDrawsData();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -61,29 +66,33 @@ const RecentDraws: React.FC = () => {
     
     // Create new draw
     const newDraw: RecentDraw = {
-      id: `${recentDraws.length + 1}`,
-      number: formData.number || 0,
+      id: `${data.length + 1}`,
+      number: formData.number || null,
       date: formData.date || new Date().toISOString().split('T')[0],
       type: formData.type || '',
-      invitations: formData.invitations || 0,
-      crsCutOff: formData.crsCutOff || 0,
+      invitations: formData.invitations || null,
+      crsCutOff: formData.crsCutOff || null,
       drawType: formData.drawType || DrawType.EXPRESS_ENTRY,
+      sourceURL: formData.sourceURL || '',
     };
     
     // Add to start of array and update state
-    setRecentDraws([newDraw, ...recentDraws]);
+    // setRecentDraws([newDraw, ...recentDraws]);
+
+    addRecentDraw(newDraw); 
     
     // Reset form and close dialog
     setFormData({
-      number: 0,
+      number: null,
       date: new Date().toISOString().split('T')[0],
       type: '',
-      invitations: 0,
-      crsCutOff: 0,
+      invitations: null,
+      crsCutOff: null,
       drawType: DrawType.EXPRESS_ENTRY,
     });
     
     setFormOpen(false);
+    setRefresh(prev => !prev)
     toast.success('Draw added successfully');
   };
 
@@ -124,8 +133,19 @@ const RecentDraws: React.FC = () => {
     },
   ];
 
+  useEffect(() => {}, [refresh, isLoading])
+
   // Display only the first 3 draws for the recent section
-  const recentThreeDraws = recentDraws.slice(0, 3);
+  const recentThreeDraws = data?.slice(0, 3);
+  // const recentThreeDraws = recentDraws.slice(0, 3);
+
+  if (isLoading) {
+    return (
+      <div className='flex justify-center items-center h-screen'>
+        <LoadingSpinner size='large' message='Loading Dashboard Data' />
+      </div>
+    )
+  } 
 
   return (
     <div className="space-y-8">
@@ -227,6 +247,20 @@ const RecentDraws: React.FC = () => {
                   />
                 </div>
               </div>
+
+              <div>
+                <div className="space-y-2">
+                  <Label htmlFor="crsCutOff">source URL</Label>
+                  <Input
+                    id="sourceURL"
+                    name="sourceURL"
+                    type="text"
+                    value={formData.sourceURL}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+              </div>
               
               <DialogFooter>
                 <Button type="submit" className="bg-primary">
@@ -241,7 +275,7 @@ const RecentDraws: React.FC = () => {
       <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
         <h2 className="text-xl font-semibold mb-4">Latest Draw Results</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {recentThreeDraws.map((draw) => (
+          {recentThreeDraws?.map((draw) => (
             <Card key={draw.id} className="p-4">
               <div className="flex justify-between items-center mb-2">
                 <span className="font-medium text-sm text-gray-500">Draw #{draw.number}</span>
@@ -263,6 +297,11 @@ const RecentDraws: React.FC = () => {
                   <p className="font-semibold">{draw.crsCutOff}</p>
                 </div>
               </div>
+              <hr className='my-2 border-gray-300'/>  
+              <p>
+                Source: 
+                <a className='ml-4 underline' href={draw.sourceURL}>{draw.sourceURL}</a>
+              </p>
             </Card>
           ))}
         </div>
@@ -270,7 +309,7 @@ const RecentDraws: React.FC = () => {
 
       <div className="mt-8">
         <h2 className="text-xl font-semibold mb-4">All Draws</h2>
-        <DataTable data={recentDraws} columns={columns} />
+        <DataTable data={data} columns={columns} />
       </div>
     </div>
   );
