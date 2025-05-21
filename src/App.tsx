@@ -14,6 +14,7 @@ import useAdminStore from "./store/adminStore";
 import { useEffect } from "react";
 import useAdminData from "./hooks/adminData";
 import Login from "./pages/Login";
+import BlogManagement from "./pages/Blogs";
   // const queryClient = new QueryClient();
 
 
@@ -55,6 +56,12 @@ const App = () => {
                 <MainLayout><Consultants /></MainLayout>
               </ProtectedRoute>
             } />
+            <Route path="/blogs" element={
+              <ProtectedRoute>
+                <MainLayout><BlogManagement /></MainLayout>
+              </ProtectedRoute>
+            } />
+
           <Route path="*" element={<NotFound />} />
           <Route path="/login" element={<Login />} />
         </Routes>

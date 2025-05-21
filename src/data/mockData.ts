@@ -1,7 +1,6 @@
+import { Consultant, DrawType, MonthlyUserData, News, ProvinceData, RecentDraw, BlogPostNew } from '@/types';
 
-import { Consultant, DrawType, MonthlyUserData, News, ProvinceData, RecentDraw } from '@/types';
-
-export const recentDraws: RecentDraw[] = [
+export const recentDraws = [
   {
     id: '1',
     number: 296,
@@ -187,7 +186,7 @@ export const news: News[] = [
 
 export const consultants: Consultant[] = [
   {
-    id: '1',
+    _id: '1',
     category: 'Consultant',
     businessName: 'Maple Immigration Solutions',
     logoUrl: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf',
@@ -227,10 +226,12 @@ export const consultants: Consultant[] = [
         duration: '1 hour'
       }
     ],
-    serviceStartsFrom: 100
+    serviceStartsFrom: 100,
+    isFeatured: true,
+    level: 1
   },
   {
-    id: '2',
+    _id: '2',
     category: 'Law Firm',
     businessName: 'Northern Lights Immigration Law',
     logoUrl: 'https://images.unsplash.com/photo-1568992687947-868a62a9f521',
@@ -270,10 +271,12 @@ export const consultants: Consultant[] = [
         duration: '1.5 hours'
       }
     ],
-    serviceStartsFrom: 150
+    serviceStartsFrom: 150,
+    isFeatured: true,
+    level: 1
   },
   {
-    id: '3',
+    _id: '3',
     category: 'Consultant',
     businessName: 'True North Immigration Services',
     logoUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a',
@@ -313,10 +316,12 @@ export const consultants: Consultant[] = [
         duration: '1 hour'
       }
     ],
-    serviceStartsFrom: 90
+    serviceStartsFrom: 90,
+    isFeatured: true,
+    level: 1
   },
   {
-    id: '4',
+    _id: '4',
     category: 'Law Firm',
     businessName: 'Prairie Immigration Law Group',
     logoUrl: 'https://images.unsplash.com/photo-1556157382-97eda2d62296',
@@ -356,10 +361,12 @@ export const consultants: Consultant[] = [
         duration: '1.5 hours'
       }
     ],
-    serviceStartsFrom: 200
+    serviceStartsFrom: 200,
+    isFeatured: true,
+    level: 1
   },
   {
-    id: '5',
+    _id: '5',
     category: 'Consultant',
     businessName: 'Atlantic Shores Immigration',
     logoUrl: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df',
@@ -399,10 +406,12 @@ export const consultants: Consultant[] = [
         duration: '1 hour'
       }
     ],
-    serviceStartsFrom: 110
+    serviceStartsFrom: 110,
+    isFeatured: true,
+    level: 1
   },
   {
-    id: '6',
+    _id: '6',
     category: 'Law Firm',
     businessName: 'Pacific Gateway Immigration Law',
     logoUrl: 'https://images.unsplash.com/photo-1521791055366-0d553872125f',
@@ -442,10 +451,12 @@ export const consultants: Consultant[] = [
         duration: '1 hour'
       }
     ],
-    serviceStartsFrom: 180
+    serviceStartsFrom: 180,
+    isFeatured: true,
+    level: 1
   },
   {
-    id: '7',
+    _id: '7',
     category: 'Consultant',
     businessName: 'Northern Horizons Immigration',
     logoUrl: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d',
@@ -485,11 +496,195 @@ export const consultants: Consultant[] = [
         duration: '1 hour'
       }
     ],
-    serviceStartsFrom: 120
+    serviceStartsFrom: 120,
+    isFeatured: true,
+    level: 1
   }
 ];
 
+// export const blogPostsData: BlogPostNew[] = [
+//   {
+//     id: "1",
+//     slug: "getting-started-with-react",
+//     title: "Getting Started with React in 2025",
+//     excerpt: "Learn how to build modern React applications with the latest features and best practices.",
+//     thumbnailUrl: "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630",
+//     author: {
+//       // id: "a1",
+//       name: "Sarah Johnson",
+//       avatarUrl: "/images/authors/sarah.jpg"
+//     },
+//     content: `# Getting Started with React in 2025
+
+// React continues to evolve and improve with each passing year. In this guide, we'll explore the latest best practices, tools, and techniques for building modern React applications in 2025.
+
+// ## Setting Up Your Development Environment
+
+// First, let's set up a new React project using the latest tools:
+
+// \`\`\`bash
+// # Using Create React App
+// npx create-react-app my-app --template typescript
+
+// # Or using Vite (recommended for faster builds)
+// npm create vite@latest my-app -- --template react-ts
+// \`\`\`
+
+// ## Key Concepts to Understand
+
+// ### 1. React Hooks
+
+// Hooks remain the cornerstone of React development...`,
+//     categories: ["Development", "React", "Frontend"],
+//     tags: ["React", "JavaScript", "TypeScript", "Web Development"],
+//     status: "published",
+//     readingTime: 8,
+//     createdAt: "2025-05-10T10:30:00Z",
+//     updatedAt: "2025-05-15T14:45:00Z",
+//     publishedAt: "2025-05-15T15:00:00Z",
+//     seo: {
+//       metaTitle: "Getting Started with React in 2025 | Dev Blog",
+//       metaDescription: "A comprehensive guide to building modern React applications with the latest features and best practices in 2025.",
+//       metaKeywords: ["React", "JavaScript", "Frontend", "Web Development"],
+//       openGraphImageUrl: "/images/og/react-guide-og.jpg"
+//     },
+//     tableData: [
+//       {
+//         headers: ["Tool", "Purpose", "Recommendation"],
+//         rows: [
+//           ["Vite", "Build Tool", "Highly Recommended"],
+//           ["TypeScript", "Type Safety", "Recommended"],
+//           ["React Query", "Data Fetching", "Recommended"],
+//           ["Zustand", "State Management", "Optional"]
+//         ],
+//         caption: "Popular React Tools in 2025"
+//       }
+//     ],
+//     imageData: [
+//       {
+//         src: "/images/blog/react-architecture.jpg",
+//         alt: "React Component Architecture Diagram",
+//         caption: "Modern React Component Architecture",
+//         position: "center"
+//       }
+//     ],
+//     isFeatured: true,
+//   },
+//   {
+//     id: "2",
+//     slug: "advanced-css-techniques",
+//     title: "Advanced CSS Techniques You Should Know",
+//     excerpt: "Discover powerful CSS techniques that will take your web designs to the next level.",
+//     thumbnailUrl: "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630",
+//     author: {
+//       id: "a2",
+//       name: "Alex Chen",
+//       avatarUrl: "/images/authors/alex.jpg"
+//     },
+//     content: `# Advanced CSS Techniques You Should Know
+
+// CSS continues to evolve with powerful features that make complex designs easier to implement...`,
+//     categories: ["Design", "CSS", "Frontend"],
+//     tags: ["CSS", "Web Design", "Animation", "Layout"],
+//     status: "published",
+//     readingTime: 6,
+//     createdAt: "2025-05-05T09:15:00Z",
+//     updatedAt: "2025-05-10T11:30:00Z",
+//     publishedAt: "2025-05-10T12:00:00Z",
+//     imageData: [
+//       {
+//         src: "/images/blog/css-grid-example.jpg",
+//         alt: "CSS Grid Layout Example",
+//         caption: "Complex layouts made simple with CSS Grid",
+//         position: "center"
+//       },
+//       {
+//         src: "/images/blog/css-animation.jpg",
+//         alt: "CSS Animation Example",
+//         caption: "Smooth animations with CSS transitions",
+//         position: "right"
+//       }
+//     ],
+//     videoData: [
+//       {
+//         url: "https://www.youtube.com/embed/xYkz0Ueg0L4",
+//         type: "youtube",
+//         caption: "CSS Grid Tutorial"
+//       }
+//     ],
+//     isFeatured: true,
+//   },
+//   {
+//     id: "3",
+//     slug: "mastering-typescript",
+//     title: "Mastering TypeScript for Modern Development",
+//     excerpt: "A comprehensive guide to leveraging TypeScript in your projects for better code quality.",
+//     thumbnailUrl: "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630",
+//     author: {
+//       id: "a3",
+//       name: "Michael Brown",
+//       avatarUrl: "/images/authors/michael.jpg"
+//     },
+//     content: `# Mastering TypeScript for Modern Development
+
+// TypeScript has become an essential tool for JavaScript developers seeking type safety and improved tooling...`,
+//     categories: ["Development", "TypeScript", "Programming"],
+//     tags: ["TypeScript", "JavaScript", "Programming", "Type Safety"],
+//     status: "published",
+//     readingTime: 10,
+//     createdAt: "2025-04-28T14:20:00Z",
+//     updatedAt: "2025-05-03T16:45:00Z",
+//     publishedAt: "2025-05-04T10:00:00Z",
+//     tableData: [
+//       {
+//         headers: ["Feature", "Description", "Benefit"],
+//         rows: [
+//           ["Type Inference", "Automatic type detection", "Less manual typing"],
+//           ["Interfaces", "Type definitions for objects", "Better IDE suggestions"],
+//           ["Generics", "Reusable components", "Type-safe flexibility"]
+//         ],
+//         caption: "Key TypeScript Features"
+//       }
+//     ],
+//     isFeatured: true,
+//   },
+//   {
+//     id: "4",
+//     slug: "responsive-design-principles",
+//     title: "Core Principles of Responsive Web Design",
+//     excerpt: "Learn the fundamental principles that make websites work beautifully across all device sizes.",
+//     thumbnailUrl: "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630",
+//     author: {
+//       id: "a2",
+//       name: "Alex Chen",
+//       avatarUrl: "/images/authors/alex.jpg"
+//     },
+//     content: `# Core Principles of Responsive Web Design
+
+// Creating websites that provide an optimal viewing experience across a wide range of devices has become essential...`,
+//     categories: ["Design", "CSS", "UX"],
+//     tags: ["Responsive Design", "Mobile First", "Web Design", "Media Queries"],
+//     status: "published",
+//     readingTime: 7,
+//     createdAt: "2025-05-01T08:45:00Z",
+//     updatedAt: "2025-05-02T13:20:00Z",
+//     publishedAt: "2025-05-02T15:00:00Z",
+//     imageData: [
+//       {
+//         src: "/images/blog/responsive-example.jpg",
+//         alt: "Responsive design across multiple devices",
+//         caption: "One design, many devices",
+//         position: "center"
+//       }
+//     ],
+//     isFeatured: true,
+//   }
+// ];
+
+
 // Analytics data
+
+
 export const analyticsData = {
   totalUsers: 7850,
   newUsersToday: 34,

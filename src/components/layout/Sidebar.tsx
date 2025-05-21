@@ -39,6 +39,11 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
       path: '/consultants',
       name: 'Consultants',
       icon: <Users size={20} />
+    },
+    {
+      path: '/blogs',
+      name: 'Blogs',
+      icon: <FileText size={20} />
     }
   ];
 
