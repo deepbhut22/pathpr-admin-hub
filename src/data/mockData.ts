@@ -502,15 +502,14 @@ export const consultants: Consultant[] = [
   }
 ];
 
-// export const blogPostsData: BlogPostNew[] = [
+// expor
+
 //   {
-//     id: "1",
 //     slug: "getting-started-with-react",
 //     title: "Getting Started with React in 2025",
 //     excerpt: "Learn how to build modern React applications with the latest features and best practices.",
 //     thumbnailUrl: "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630",
 //     author: {
-//       // id: "a1",
 //       name: "Sarah Johnson",
 //       avatarUrl: "/images/authors/sarah.jpg"
 //     },
@@ -571,13 +570,11 @@ export const consultants: Consultant[] = [
 //     isFeatured: true,
 //   },
 //   {
-//     id: "2",
 //     slug: "advanced-css-techniques",
 //     title: "Advanced CSS Techniques You Should Know",
 //     excerpt: "Discover powerful CSS techniques that will take your web designs to the next level.",
 //     thumbnailUrl: "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630",
 //     author: {
-//       id: "a2",
 //       name: "Alex Chen",
 //       avatarUrl: "/images/authors/alex.jpg"
 //     },
@@ -615,13 +612,11 @@ export const consultants: Consultant[] = [
 //     isFeatured: true,
 //   },
 //   {
-//     id: "3",
 //     slug: "mastering-typescript",
 //     title: "Mastering TypeScript for Modern Development",
 //     excerpt: "A comprehensive guide to leveraging TypeScript in your projects for better code quality.",
 //     thumbnailUrl: "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630",
 //     author: {
-//       id: "a3",
 //       name: "Michael Brown",
 //       avatarUrl: "/images/authors/michael.jpg"
 //     },
@@ -649,13 +644,11 @@ export const consultants: Consultant[] = [
 //     isFeatured: true,
 //   },
 //   {
-//     id: "4",
 //     slug: "responsive-design-principles",
 //     title: "Core Principles of Responsive Web Design",
 //     excerpt: "Learn the fundamental principles that make websites work beautifully across all device sizes.",
 //     thumbnailUrl: "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630",
 //     author: {
-//       id: "a2",
 //       name: "Alex Chen",
 //       avatarUrl: "/images/authors/alex.jpg"
 //     },

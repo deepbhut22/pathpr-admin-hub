@@ -35,7 +35,7 @@ const RecentDraws: React.FC = () => {
   const [formOpen, setFormOpen] = useState(false);
   const [formData, setFormData] = useState<Partial<RecentDraw>>({
     number: 0,
-    date: new Date().toISOString().split('T')[0],
+    date: '',
     type: '',
     invitations: 0,
     crsCutOff: 0,
@@ -68,7 +68,7 @@ const RecentDraws: React.FC = () => {
     const newDraw: RecentDraw = {
       id: `${data.length + 1}`,
       number: formData.number || null,
-      date: formData.date || new Date().toISOString().split('T')[0],
+      date: formData.date || '',
       type: formData.type || '',
       invitations: formData.invitations || null,
       crsCutOff: formData.crsCutOff || null,
@@ -84,7 +84,7 @@ const RecentDraws: React.FC = () => {
     // Reset form and close dialog
     setFormData({
       number: null,
-      date: new Date().toISOString().split('T')[0],
+      date: '',
       type: '',
       invitations: null,
       crsCutOff: null,
