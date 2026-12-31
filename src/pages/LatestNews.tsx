@@ -1,6 +1,4 @@
-
-import React, { useState } from 'react';
-import { news as mockNews } from '@/data/mockData';
+import React, { useEffect, useState } from 'react';
 import { News, NewsCategory } from '@/types';
 import DataTable from '@/components/ui/DataTable';
 import { Button } from '@/components/ui/button';
@@ -27,61 +25,104 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
+import api from '@/utils/axios';
+import LoadingSpinner from '@/components/ui/LoadinSpinner';
 
 const categories: { value: NewsCategory; label: string }[] = [
-  { value: 'federal', label: 'Federal' },
-  { value: 'provincial', label: 'Provincial' },
-  { value: 'policy', label: 'Policy' },
-  { value: 'education', label: 'Education' },
-  { value: 'general', label: 'General' },
+  { value: 'Immigration', label: 'Immigration' },
+  { value: 'Policy', label: 'Policy' },
+  { value: 'Legal', label: 'Legal' },
+  { value: 'General', label: 'General' },
+  { value: 'Other', label: 'Other' },
 ];
 
+const emptyForm: News = {
+  id: '',
+  title: '',
+  summary: '',
+  content: '',
+  date: new Date().toISOString().split('T')[0],
+  imageUrl: '',
+  source: '',
+  category: 'General',
+  isDisplayed: true,
+};
+
+function mapBackendNews(item: any): News {
+  const rawDate = item.date ? String(item.date) : new Date().toISOString();
+  return {
+    id: String(item._id || item.id || ''),
+    title: item.title || '',
+    summary: item.description || item.summary || '',
+    content: item.readMoreLink || item.content || '',
+    date: rawDate.slice(0, 10),
+    imageUrl: item.imageUrl || '',
+    source: item.source || '',
+    category: (item.type || item.category || 'General') as NewsCategory,
+    isDisplayed: item.isDisplayed !== false,
+  };
+}
+
+function toBackendPayload(formData: News) {
+  return {
+    title: formData.title,
+    description: formData.summary,
+    date: formData.date,
+    type: formData.category,
+    readMoreLink: formData.content,
+    imageUrl: formData.imageUrl,
+    source: formData.source,
+    isDisplayed: formData.isDisplayed,
+  };
+}
+
 const LatestNews: React.FC = () => {
-  const [newsItems, setNewsItems] = useState<News[]>(mockNews);
+  const [newsItems, setNewsItems] = useState<News[]>([]);
   const [formOpen, setFormOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<NewsCategory | 'all'>('all');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [displayFilter, setDisplayFilter] = useState<'all' | 'displayed' | 'hidden'>('all');
-  
-  const [formData, setFormData] = useState<News>({
-    id: '',
-    title: '',
-    summary: '',
-    content: '',
-    date: new Date().toISOString().split('T')[0],
-    imageUrl: '',
-    source: '',
-    category: 'general',
-    isDisplayed: true,
-  });
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [formData, setFormData] = useState<News>(emptyForm);
 
-  // Filter news items based on selected filters
+  const loadNews = async () => {
+    try {
+      setIsLoading(true);
+      const response = await api.get('/admin/news');
+      const records = Array.isArray(response.data) ? response.data : [];
+      setNewsItems(records.map(mapBackendNews));
+    } catch (error) {
+      console.error(error);
+      toast.error('Could not load news from the backend.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadNews();
+  }, []);
+
   const filteredNews = newsItems.filter((item) => {
-    // Filter by category
     if (selectedCategory !== 'all' && item.category !== selectedCategory) {
       return false;
     }
-    
-    // Filter by display status
     if (displayFilter === 'displayed' && !item.isDisplayed) {
       return false;
     }
-    
     if (displayFilter === 'hidden' && item.isDisplayed) {
       return false;
     }
-    
     return true;
   });
-  
-  // Sort the filtered news items
+
   const sortedNews = [...filteredNews].sort((a, b) => {
     if (sortOrder === 'newest') {
       return new Date(b.date).getTime() - new Date(a.date).getTime();
-    } else {
-      return new Date(a.date).getTime() - new Date(b.date).getTime();
     }
+    return new Date(a.date).getTime() - new Date(b.date).getTime();
   });
 
   const handleInputChange = (
@@ -114,50 +155,41 @@ const LatestNews: React.FC = () => {
     setFormOpen(true);
   };
 
-  const handleToggleDisplay = (news: News) => {
-    const updatedNews = newsItems.map((item) =>
-      item.id === news.id ? { ...item, isDisplayed: !item.isDisplayed } : item
-    );
-    
-    setNewsItems(updatedNews);
-    toast.success(`News ${news.isDisplayed ? 'hidden' : 'displayed'} successfully`);
+  const handleToggleDisplay = async (news: News) => {
+    try {
+      await api.put(`/admin/news/${news.id}`, {
+        ...toBackendPayload(news),
+        isDisplayed: !news.isDisplayed,
+      });
+      toast.success(`News ${news.isDisplayed ? 'hidden' : 'displayed'} successfully`);
+      await loadNews();
+    } catch (error) {
+      console.error(error);
+      toast.error('Could not update news visibility.');
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (isEditing) {
-      // Update existing news
-      const updatedNews = newsItems.map((item) =>
-        item.id === formData.id ? formData : item
-      );
-      setNewsItems(updatedNews);
-      toast.success('News updated successfully');
-    } else {
-      // Create new news
-      const newNews: News = {
-        ...formData,
-        id: `${newsItems.length + 1}`,
-      };
-      setNewsItems([newNews, ...newsItems]);
-      toast.success('News added successfully');
+    setIsSaving(true);
+    try {
+      if (isEditing) {
+        await api.put(`/admin/news/${formData.id}`, toBackendPayload(formData));
+        toast.success('News updated successfully');
+      } else {
+        await api.post('/admin/news', toBackendPayload(formData));
+        toast.success('News published to the website');
+      }
+      setFormData(emptyForm);
+      setIsEditing(false);
+      setFormOpen(false);
+      await loadNews();
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error?.response?.data?.message || 'Could not save news.');
+    } finally {
+      setIsSaving(false);
     }
-    
-    // Reset form and close dialog
-    setFormData({
-      id: '',
-      title: '',
-      summary: '',
-      content: '',
-      date: new Date().toISOString().split('T')[0],
-      imageUrl: '',
-      source: '',
-      category: 'general',
-      isDisplayed: true,
-    });
-    
-    setIsEditing(false);
-    setFormOpen(false);
   };
 
   const columns = [
@@ -223,6 +255,14 @@ const LatestNews: React.FC = () => {
     },
   ];
 
+  if (isLoading) {
+    return (
+      <div className='flex justify-center items-center h-screen'>
+        <LoadingSpinner size='large' message='Loading news' />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
@@ -240,7 +280,7 @@ const LatestNews: React.FC = () => {
               <DialogDescription>
                 {isEditing
                   ? 'Edit the news details below.'
-                  : 'Enter the details of the new news item.'}
+                  : 'Published items appear on pathpr.ca/news after they are saved.'}
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4 py-4">
@@ -268,14 +308,14 @@ const LatestNews: React.FC = () => {
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="content">Content URL or Full Content</Label>
-                <Textarea
+                <Label htmlFor="content">Read more URL</Label>
+                <Input
                   id="content"
                   name="content"
+                  type="url"
                   value={formData.content}
                   onChange={handleInputChange}
                   required
-                  className="resize-none"
                 />
               </div>
               
@@ -346,8 +386,8 @@ const LatestNews: React.FC = () => {
               </div>
               
               <DialogFooter>
-                <Button type="submit" className="bg-primary">
-                  {isEditing ? 'Update News' : 'Add News'}
+                <Button type="submit" className="bg-primary" disabled={isSaving}>
+                  {isSaving ? 'Saving…' : isEditing ? 'Update News' : 'Add News'}
                 </Button>
               </DialogFooter>
             </form>

@@ -12,7 +12,7 @@ interface AdminStore {
 const useAdminStore = create<AdminStore>((set) => ({
     data: null,
     setData: (data: any) => set({ data }),
-    isAuthenticated: false,
+    isAuthenticated: typeof window !== 'undefined' && Boolean(localStorage.getItem('pathpr-admin-token')),
     isLoading: false,
 
     setIsAuthenticated: (isAuthenticated: boolean) => set({ isAuthenticated }),

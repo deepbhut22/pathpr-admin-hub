@@ -15,7 +15,7 @@ export interface RecentDraw {
   sourceURL: string;
 }
 
-export type NewsCategory = 'federal' | 'provincial' | 'policy' | 'education' | 'general';
+export type NewsCategory = 'Immigration' | 'Policy' | 'Legal' | 'General' | 'Other';
 
 export interface News {
   id: string;
