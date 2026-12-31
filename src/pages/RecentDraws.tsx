@@ -29,6 +29,26 @@ import { format, parseISO } from 'date-fns';
 import recentDrawsData from '@/hooks/recentDrawsData';
 import LoadingSpinner from '@/components/ui/LoadinSpinner';
 
+const DRAW_TYPE_OPTIONS = [
+  'Canadian Experience Class',
+  'Provincial Nominee Program',
+  'Federal Skilled Worker',
+  'Federal Skilled Trades',
+  'French-Language proficiency',
+  'Healthcare and social services occupations',
+  'Physicians with Canadian Work Experience',
+  'STEM occupations',
+  'Trade occupations',
+  'Transport occupations',
+  'Agriculture and agri-food occupations',
+  'Education occupations',
+  'Researchers with Canadian Work Experience',
+  'Skilled Military Recruits',
+  'Senior managers with Canadian Work Experience',
+  'General',
+  'No Program Specified',
+];
+
 const RecentDraws: React.FC = () => {
   // const [recentDraws, setRecentDraws] = useState<RecentDraw[]>(mockDraws);
   const [refresh, setRefresh] = useState(false);
@@ -195,14 +215,21 @@ const RecentDraws: React.FC = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="type">Draw Type</Label>
-                  <Input
-                    id="type"
-                    name="type"
-                    placeholder="e.g., CEC, FSW, PNP"
-                    value={formData.type}
-                    onChange={handleInputChange}
-                    required
-                  />
+                  <Select
+                    value={formData.type || ''}
+                    onValueChange={(value) => handleSelectChange('type', value)}
+                  >
+                    <SelectTrigger className="w-full" id="type">
+                      <SelectValue placeholder="Select IRCC round type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {DRAW_TYPE_OPTIONS.map((option) => (
+                        <SelectItem key={option} value={option}>
+                          {option}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
                 
                 <div className="space-y-2">

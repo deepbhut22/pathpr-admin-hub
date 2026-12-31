@@ -6,17 +6,15 @@ const useAdminData = () => {
     const [isLoading, setIsLoading] = useState(false);
 
     const login = async (email: string, password: string) => {
-        try {
-            const response = await api.post('/admin/login', {
-                email: email,
-                password: password,
-            });
-            console.log(response);
-            // localStorage.setItem('pathpr-admin-token', response.data.token);
-            setIsAuthenticated(true);
-        } catch (error) {
-            console.log(error);
+        const response = await api.post('/admin/login', {
+            email: email,
+            password: password,
+        });
+        if (response.data?.token) {
+            localStorage.setItem('pathpr-admin-token', response.data.token);
         }
+        setIsAuthenticated(true);
+        return response.data;
     }
 
     const getAdminData = async () => {
